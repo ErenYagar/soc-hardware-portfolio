@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="尤裕淇的 SoC system software、FPGA、板級設計與 AES-GCM 研究作品集。"
+    />
+    <meta name="theme-color" content="#090b0b" />
+    <meta property="og:title" content="YUCI YOU | SoC & Hardware Systems Portfolio" />
+    <meta
+      property="og:description"
+      content="Evidence-backed SoC system software, FPGA, board design, and AES-GCM research."
+    />
+    <meta property="og:image" content="assets/images/aes-gcm-thesis-poster.png" />
+    <title>YUCI YOU | SoC & Hardware Systems</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>document.documentElement.classList.add("js");</script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="site-header" data-header>
+      <a class="wordmark" href="#top" aria-label="YUCI YOU portfolio home">
+        <span>YY</span>
+        <strong>YUCI YOU</strong>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#soc">01 / SoC</a>
+        <a href="#board">02 / Board</a>
+        <a href="#thesis">03 / Thesis</a>
+        <a href="#resume">04 / Resume</a>
+      </nav>
+      <div class="header-tools">
+        <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch language">
+          <span data-lang-label>EN</span>
+        </button>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="mobile-nav" data-mobile-nav aria-label="Mobile navigation">
+      <a href="#soc">01 / SoC</a>
+      <a href="#board">02 / Board</a>
+      <a href="#thesis">03 / Thesis</a>
+      <a href="#resume">04 / Resume</a>
+    </nav>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-copy reveal">
+          <p class="eyebrow" data-zh="電機工程碩士 · 新竹 / 台灣" data-en="M.S. ELECTRICAL ENGINEERING · HSINCHU / TAIWAN">
+            電機工程碩士 · 新竹 / 台灣
+          </p>
+          <h1 id="hero-title">
+            <span data-zh="打造能在故障後" data-en="I BUILD SYSTEMS">打造能在故障後</span>
+            <em data-zh="恢復運作的系統。" data-en="THAT RECOVER.">恢復運作的系統。</em>
+          </h1>
+          <p class="hero-lede" data-zh="我把 RTL、韌體、MMIO、IRQ、板級設計與驗證證據串成可除錯的完整系統。" data-en="I connect RTL, firmware, MMIO, IRQs, board design, and verification evidence into systems that can be debugged—not just demonstrated.">
+            我把 RTL、韌體、MMIO、IRQ、板級設計與驗證證據串成可除錯的完整系統。
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#soc" data-zh="查看核心作品" data-en="VIEW CORE WORK">查看核心作品</a>
+            <a class="button button-ghost" href="https://github.com/ErenYagar" target="_blank" rel="noreferrer">
+              GITHUB ↗
+            </a>
+          </div>
+        </div>
+
+        <figure class="portrait-frame reveal" style="--delay: 120ms">
+          <img src="assets/images/yuci-you.jpg" alt="尤裕淇穿著正式西裝的求職照片" />
+          <figcaption>
+            <span>YUCI YOU</span>
+            <span data-zh="硬體 × 系統軟體" data-en="HARDWARE × SYSTEM SOFTWARE">硬體 × 系統軟體</span>
+          </figcaption>
+        </figure>
+
+        <div class="hero-index reveal" style="--delay: 220ms" aria-label="Portfolio index">
+          <span>PORTFOLIO / 2026</span>
+          <span>RTL → FW → HOST</span>
+          <span>SCHEMATIC → PCB → EVIDENCE</span>
+        </div>
+      </section>
+
+      <section class="proof-strip" aria-label="Verified highlights">
+        <article>
+          <strong>15,750 / 15,750</strong>
+          <span data-zh="SoC 板端 NIST 案例" data-en="SoC board NIST cases">SoC 板端 NIST 案例</span>
+        </article>
+        <article>
+          <strong>WNS +0.030 ns</strong>
+          <span data-zh="50 MHz 路由後時序" data-en="50 MHz post-route timing">50 MHz 路由後時序</span>
+        </article>
+        <article>
+          <strong>DRC / RATS = 0</strong>
+          <span data-zh="OrCAD RevK 數位封版" data-en="OrCAD RevK digital closure">OrCAD RevK 數位封版</span>
+        </article>
+        <article>
+          <strong>59,161 / 59,161</strong>
+          <span data-zh="論文 NIST 測試" data-en="Thesis NIST tests">論文 NIST 測試</span>
+        </article>
+      </section>
+
+      <section class="project project-soc" id="soc" aria-labelledby="soc-title">
+        <div class="section-rail reveal">
+          <span>01</span>
+          <p>SYSTEM SOFTWARE<br />/ SOC</p>
+        </div>
+        <div class="project-body">
+          <header class="project-header reveal">
+            <p class="kicker">FAULT-TOLERANT FPGA SOC ACCELERATOR</p>
+            <h2 id="soc-title" data-zh="從 MMIO 指令到故障恢復" data-en="FROM MMIO COMMAND TO FAULT RECOVERY">
+              從 MMIO 指令到故障恢復
+            </h2>
+            <p data-zh="以 Arty A7-100T、MicroBlaze 與 AES-256-GCM 建構完整 accelerator control stack，聚焦真正的 SoC system-software 邊界：command submission、interrupt、timeout、crash dump、recovery 與 telemetry。" data-en="A complete accelerator control stack on Arty A7-100T with MicroBlaze and AES-256-GCM, focused on the real SoC system-software boundary: command submission, interrupts, timeouts, crash dumps, recovery, and telemetry.">
+              以 Arty A7-100T、MicroBlaze 與 AES-256-GCM 建構完整 accelerator control stack，聚焦真正的 SoC system-software 邊界：command submission、interrupt、timeout、crash dump、recovery 與 telemetry。
+            </p>
+          </header>
+
+          <div class="soc-diagram reveal" aria-label="SoC architecture diagram">
+            <div class="diagram-node node-host"><span>HOST</span><strong>Python CLI</strong><small>UART / CRC32</small></div>
+            <span class="diagram-link">→</span>
+            <div class="diagram-node node-fw"><span>FIRMWARE</span><strong>MicroBlaze</strong><small>C / IRQ / queue</small></div>
+            <span class="diagram-link">→</span>
+            <div class="diagram-node node-control"><span>CONTROL</span><strong>AXI4-Lite</strong><small>MMIO / watchdog</small></div>
+            <span class="diagram-link">→</span>
+            <div class="diagram-node node-core"><span>DATAPATH</span><strong>AES-GCM</strong><small>preserved RTL</small></div>
+            <div class="diagram-underlay">
+              <span>IRQ</span><span>CRASH SNAPSHOT</span><span>POWER STATES</span><span>COUNTERS</span>
+            </div>
+          </div>
+
+          <div class="metric-grid reveal">
+            <article><span>BOARD CORPUS</span><strong>15,750</strong><small>PASS · 0 FAIL</small></article>
+            <article><span>AUTH RECOVERY</span><strong>3,919</strong><small>EXPECTED FAILURES RECOVERED</small></article>
+            <article><span>ROUTED DESIGN</span><strong>46,822</strong><small>NETS · 0 ROUTE ERRORS</small></article>
+            <article><span>UART BENCH</span><strong>20.7</strong><small>JOBS/S · HOST OBSERVED</small></article>
+          </div>
+
+          <div class="detail-columns reveal">
+            <div>
+              <h3 data-zh="我實作的系統行為" data-en="SYSTEM BEHAVIOR I IMPLEMENTED">我實作的系統行為</h3>
+              <ul>
+                <li data-zh="支援 AW / W 獨立抵達與 backpressure 的 AXI4-Lite 控制面" data-en="AXI4-Lite control plane with independent AW/W arrival and backpressure">支援 AW / W 獨立抵達與 backpressure 的 AXI4-Lite 控制面</li>
+                <li data-zh="RW1C IRQ、固定大小軟體 queue、bounded timeout 與 dropped-IRQ fallback" data-en="RW1C IRQs, fixed-size software queue, bounded timeouts, and dropped-IRQ fallback">RW1C IRQ、固定大小軟體 queue、bounded timeout 與 dropped-IRQ fallback</li>
+                <li data-zh="watchdog → crash snapshot → soft reset → 下一筆正常工作成功" data-en="Watchdog → crash snapshot → soft reset → successful next job">watchdog → crash snapshot → soft reset → 下一筆正常工作成功</li>
+                <li data-zh="ACTIVE / IDLE / QUIESCE / SLEEP 活動管理與 performance counters" data-en="ACTIVE / IDLE / QUIESCE / SLEEP activity management and performance counters">ACTIVE / IDLE / QUIESCE / SLEEP 活動管理與 performance counters</li>
+              </ul>
+            </div>
+            <aside class="evidence-card">
+              <span class="status-dot"></span>
+              <h3>EVIDENCE BOUNDARY</h3>
+              <p data-zh="ModelSim 證明 RTL 行為；Vivado 證明 routed timing；實體板證明 UART、MMIO、IRQ、AES 與 recovery。未宣稱 Linux/GPU driver、DMA、DDR3、完整 DVFS 或實測晶片功耗。" data-en="ModelSim proves RTL behavior; Vivado proves routed timing; the physical board proves UART, MMIO, IRQ, AES, and recovery. No Linux/GPU driver, DMA, DDR3, full DVFS, or measured silicon power is claimed.">
+                ModelSim 證明 RTL 行為；Vivado 證明 routed timing；實體板證明 UART、MMIO、IRQ、AES 與 recovery。未宣稱 Linux/GPU driver、DMA、DDR3、完整 DVFS 或實測晶片功耗。
+              </p>
+              <a href="https://github.com/ErenYagar/fault-tolerant-fpga-soc-accelerator" target="_blank" rel="noreferrer">OPEN SOURCE + EVIDENCE ↗</a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="project project-board" id="board" aria-labelledby="board-title">
+        <div class="section-rail reveal">
+          <span>02</span>
+          <p>BOARD DESIGN<br />/ ORCAD</p>
+        </div>
+        <div class="project-body">
+          <header class="project-header reveal">
+            <p class="kicker">PCIE GEN3 X4 → M.2 NVME ADAPTER</p>
+            <h2 id="board-title" data-zh="六層板的數位 closure，不假裝已下板" data-en="SIX-LAYER DIGITAL CLOSURE—WITHOUT CLAIMING A BOARD BUILD">
+              六層板的數位 closure，不假裝已下板
+            </h2>
+            <p data-zh="使用 OrCAD X Capture、PSpice、Allegro 與 3DX 完成 RevK 數位設計、差分對規則、電源平面、製造輸出與可追溯 release evidence。" data-en="RevK digital design, differential-pair rules, power planes, manufacturing outputs, and traceable release evidence using OrCAD X Capture, PSpice, Allegro, and 3DX.">
+              使用 OrCAD X Capture、PSpice、Allegro 與 3DX 完成 RevK 數位設計、差分對規則、電源平面、製造輸出與可追溯 release evidence。
+            </p>
+          </header>
+
+          <figure class="wide-visual reveal">
+            <img src="assets/images/orcad-nvme-assembly.png" alt="PCIe Gen3 x4 至 M.2 NVMe 六層轉接板 3D 組裝視圖" />
+            <figcaption><span>REVK / 3DX ASSEMBLY VIEW</span><span>INTERVIEW DIGITAL COMPLETE · NOT FOR FAB</span></figcaption>
+          </figure>
+
+          <div class="board-layout">
+            <div class="board-spec reveal">
+              <div class="spec-row"><span>STACKUP</span><strong>6 LAYERS</strong></div>
+              <div class="spec-row"><span>DIFF PAIRS</span><strong>9 GROUPS</strong></div>
+              <div class="spec-row"><span>NATIVE DRC</span><strong>0</strong></div>
+              <div class="spec-row"><span>UNCONNECTED / RATS</span><strong>0 / 0</strong></div>
+              <div class="spec-row"><span>POWER PATH</span><strong>12 V → eFUSE → 3.3 V / 6 A BUCK</strong></div>
+            </div>
+            <figure class="evidence-visual reveal" style="--delay: 100ms">
+              <img src="assets/images/orcad-drc-evidence.png" alt="Allegro 3DX Canvas 顯示 DRC 0、未佈線 0 與 shape islands 0" />
+              <figcaption>NATIVE TOOL STATUS / DRC 0</figcaption>
+            </figure>
+          </div>
+
+          <div class="detail-columns reveal">
+            <div>
+              <h3 data-zh="交付物" data-en="DELIVERABLES">交付物</h3>
+              <p data-zh="Gerber、NC Drill、IPC-2581-C、BOM、P&amp;P、assembly artwork、AP242 STEP、3DX 證據與 SHA-256 manifest。" data-en="Gerber, NC Drill, IPC-2581-C, BOM, pick-and-place, assembly artwork, AP242 STEP, 3DX evidence, and a SHA-256 manifest.">
+                Gerber、NC Drill、IPC-2581-C、BOM、P&amp;P、assembly artwork、AP242 STEP、3DX 證據與 SHA-256 manifest。
+              </p>
+            </div>
+            <aside class="evidence-card warning-card">
+              <span class="status-dot"></span>
+              <h3>NOT YET VERIFIED</h3>
+              <p data-zh="尚未完成板廠 stack-up／阻抗 sign-off、exact mechanical model closure、製造、上電、PCIe enumeration 或 compliance。PSpice recovery profile 保留失敗與 runtime-limit 原始證據。" data-en="Fabricator stack-up/impedance sign-off, exact mechanical-model closure, fabrication, power-up, PCIe enumeration, and compliance are not complete. PSpice recovery failures and runtime-limit evidence are preserved.">
+                尚未完成板廠 stack-up／阻抗 sign-off、exact mechanical model closure、製造、上電、PCIe enumeration 或 compliance。PSpice recovery profile 保留失敗與 runtime-limit 原始證據。
+              </p>
+              <a href="https://github.com/ErenYagar/nvidia-lde-orcad-portfolio" target="_blank" rel="noreferrer">VIEW ORCAD REPOSITORY ↗</a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="project project-thesis" id="thesis" aria-labelledby="thesis-title">
+        <div class="section-rail reveal">
+          <span>03</span>
+          <p>MASTER'S THESIS<br />/ AES-GCM</p>
+        </div>
+        <div class="project-body">
+          <header class="project-header reveal">
+            <p class="kicker">M1181422 / FENG CHIA UNIVERSITY / 2026</p>
+            <h2 id="thesis-title" data-zh="從密碼核心到可觀測的安全資料鏈" data-en="FROM CRYPTO CORE TO AN OBSERVABLE SECURE DATA LINK">
+              從密碼核心到可觀測的安全資料鏈
+            </h2>
+            <p data-zh="論文：〈應用於 IoT 封包傳輸之 AES-GCM-256 FPGA 加解密與認證系統設計及板級驗證〉。" data-en="Thesis: “Design and Board-Level Validation of an AES-GCM-256 FPGA Encryption, Decryption, and Authentication System for IoT Packet Transmission.”">
+              論文：〈應用於 IoT 封包傳輸之 AES-GCM-256 FPGA 加解密與認證系統設計及板級驗證〉。
+            </p>
+          </header>
+
+          <figure class="poster-visual reveal">
+            <img src="assets/images/aes-gcm-thesis-poster.png" alt="AES-GCM-256 FPGA 安全資料鏈論文中英文成果海報" />
+            <figcaption data-zh="中英文研究成果摘要 · 點擊可開啟完整論文" data-en="Bilingual research summary · open the full thesis below">中英文研究成果摘要 · 點擊可開啟完整論文</figcaption>
+          </figure>
+
+          <div class="metric-grid thesis-metrics reveal">
+            <article><span>CORE THROUGHPUT</span><strong>1.065</strong><small>GBPS · AES-GCM-256 @ 125 MHZ</small></article>
+            <article><span>NIST</span><strong>59,161</strong><small>ALL CASES PASSED</small></article>
+            <article><span>BOARD CASES</span><strong>180</strong><small>144 NORMAL + 36 TAMPER</small></article>
+            <article><span>COMMAND / ACK</span><strong>900 / 900</strong><small>0 LOST</small></article>
+          </div>
+
+          <div class="detail-columns reveal">
+            <div>
+              <h3 data-zh="研究貢獻" data-en="RESEARCH CONTRIBUTION">研究貢獻</h3>
+              <ul>
+                <li data-zh="Verilog RTL 整合 AES、GCTR、GHASH 與 authentication-tag verification" data-en="Verilog RTL integrating AES, GCTR, GHASH, and authentication-tag verification">Verilog RTL 整合 AES、GCTR、GHASH 與 authentication-tag verification</li>
+                <li data-zh="AES-GCM-128／192／256 NIST 加密、解密與 tag mismatch 驗證" data-en="AES-GCM-128/192/256 NIST encrypt, decrypt, and tag-mismatch verification">AES-GCM-128／192／256 NIST 加密、解密與 tag mismatch 驗證</li>
+                <li data-zh="ML-KEM-768 + HKDF-SHA256 session key 與 Raspberry Pi / SPI / Wi-Fi UDP 整合" data-en="ML-KEM-768 + HKDF-SHA256 session key with Raspberry Pi / SPI / Wi-Fi UDP integration">ML-KEM-768 + HKDF-SHA256 session key 與 Raspberry Pi / SPI / Wi-Fi UDP 整合</li>
+                <li data-zh="分開呈現 core-only throughput、端到端 goodput 與功率量測範圍" data-en="Separates core-only throughput, end-to-end goodput, and power-measurement boundaries">分開呈現 core-only throughput、端到端 goodput 與功率量測範圍</li>
+              </ul>
+            </div>
+            <aside class="thesis-download">
+              <p>M1181422.PDF<br /><span>108 PAGES · JUL 2026</span></p>
+              <a class="button button-primary" href="assets/docs/M1181422.pdf" target="_blank" data-zh="閱讀完整論文" data-en="READ FULL THESIS">閱讀完整論文</a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="resume-section" id="resume" aria-labelledby="resume-title">
+        <div class="resume-copy reveal">
+          <p class="kicker">APPLICATION PACKAGE</p>
+          <h2 id="resume-title" data-zh="針對 SoC 與 Board Design 的雙語履歷" data-en="BILINGUAL RESUME FOR SOC & BOARD DESIGN ROLES">
+            針對 SoC 與 Board Design 的雙語履歷
+          </h2>
+          <p data-zh="每份文件第 1 頁是求職履歷，第 2–4 頁依序為 SoC、OrCAD 與 M1181422 論文作品。另提供適合 ATS 上傳的單頁版。" data-en="Page 1 is the application resume; pages 2–4 present the SoC, OrCAD, and M1181422 thesis work. One-page ATS upload versions are also provided.">
+            每份文件第 1 頁是求職履歷，第 2–4 頁依序為 SoC、OrCAD 與 M1181422 論文作品。另提供適合 ATS 上傳的單頁版。
+          </p>
+        </div>
+        <div class="download-grid reveal" style="--delay: 120ms">
+          <a href="assets/docs/Yuci_You_Hardware_Portfolio_EN.pdf" download><span>EN / 4 PAGES</span><strong>Portfolio Resume</strong><em>PDF ↓</em></a>
+          <a href="assets/docs/Yuci_You_Hardware_Portfolio_ZH.pdf" download><span>繁中 / 4 頁</span><strong>作品履歷</strong><em>PDF ↓</em></a>
+          <a href="assets/docs/Yuci_You_NVIDIA_SOC_Resume_EN.pdf" download><span>EN / 1 PAGE</span><strong>ATS Resume</strong><em>PDF ↓</em></a>
+          <a href="assets/docs/Yuci_You_NVIDIA_SOC_Resume_ZH.pdf" download><span>繁中 / 1 頁</span><strong>單頁履歷</strong><em>PDF ↓</em></a>
+        </div>
+      </section>
+
+      <section class="contact-section" aria-labelledby="contact-title">
+        <p class="kicker">READY FOR THE HW / SW BOUNDARY</p>
+        <h2 id="contact-title" data-zh="讓硬體可被軟體控制，也讓失敗可被看見。" data-en="MAKE HARDWARE CONTROLLABLE—AND FAILURE OBSERVABLE.">
+          讓硬體可被軟體控制，也讓失敗可被看見。
+        </h2>
+        <div class="contact-links">
+          <a href="mailto:loamin0708@gmail.com">loamin0708@gmail.com ↗</a>
+          <a href="https://github.com/ErenYagar" target="_blank" rel="noreferrer">github.com/ErenYagar ↗</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 YUCI YOU</span>
+      <span>HSINCHU · TAIWAN</span>
+      <a href="#top">BACK TO TOP ↑</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
