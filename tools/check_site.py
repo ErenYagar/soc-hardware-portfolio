@@ -31,9 +31,9 @@ REQUIRED_FILES = {
     "portfolio.css",
     "portfolio.js",
     "downloads/Yuci_You_NVIDIA_SOC_Resume_EN.pdf",
-    "downloads/M1181422_碩士論文.pdf",
+    "downloads/M1181422_Thesis.pdf",
     "downloads/Yuci_You_Hardware_Portfolio_EN.pdf",
-    "downloads/NV_SOC_工程報告_14頁.pdf",
+    "downloads/NV_SOC_Engineering_Report_14p.pdf",
 }
 
 
