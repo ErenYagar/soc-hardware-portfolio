@@ -1,0 +1,177 @@
+\documentclass[10pt,a4paper]{article}
+\input{nv_soc_report_style.tex}
+\begin{document}
+\small
+
+\ReportHeader{FAULT-TOLERANT FPGA SoC ACCELERATOR}{Design \& Verification Summary}
+
+\begin{ReportPanel}[colback=white]
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{NVSlate}}p{21mm}Y >{\bfseries\color{NVSlate}}p{20mm}Y@{}}
+Document ID & SOC-VV-REP-001 & Author & Yuci You (尤裕淇) \\
+Revision / Date & Rev. A / 2026-07-28 & Platform & Arty A7-100T / MicroBlaze \\
+Toolchain & Vivado 2021.1 / ModelSim / Python & Status & Implemented; board validated within stated scope \\
+Baseline & \multicolumn{3}{l}{\texttt{c81ad7505a00a3e8ee321a3853398aec2d333162}} \\
+Repository & \multicolumn{3}{l}{\href{https://github.com/ErenYagar/fault-tolerant-fpga-soc-accelerator}{github.com/ErenYagar/fault-tolerant-fpga-soc-accelerator}} \\
+\end{tabularx}
+\end{ReportPanel}
+
+\SectionTitle{1. Executive Summary}
+\begin{EvidencePanel}
+This project preserves the existing \textbf{AES-256-GCM datapath} and integrates MicroBlaze, an AXI4-Lite register bank, a 4 KiB dual-port AXI BRAM window, interrupt/polling completion, watchdog, fault injection, persistent crash snapshot, firmware recovery, telemetry, and a CRC32 UART host CLI. The engineering value is not an AES/GHASH rewrite; it is an \textbf{observable, recoverable, verifiable, and traceable} accelerator control platform.
+
+\vspace{0.5mm}\Badge{NVGreen}{BOARD}\ 2026-07-27 CAVS corpus: \textbf{15,750/15,750 PASS}.\quad
+\Badge{NVBlue}{IMPLEMENTATION}\ 2026-07-28 fresh post-route: \textbf{50 MHz timing met}.\quad
+\Badge{NVOrange}{BOUNDARY}\ Measured, simulated, implemented, and estimated values remain explicitly separated.
+\end{EvidencePanel}
+
+\begin{minipage}[t]{0.475\linewidth}
+\SectionTitle{2. Engineering Objectives \& Scope}
+\begin{ReportPanel}
+\footnotesize
+\begin{itemize}
+  \item \textbf{OBJ-01:} Define predictable AXI4-Lite software-visible behavior.
+  \item \textbf{OBJ-02:} Prove fault capture, recovery, and next-job continuity.
+  \item \textbf{OBJ-03:} Establish traceable evidence across RTL, firmware, and host software.
+\end{itemize}
+\vspace{0.5mm}
+\Badge{NVTeal}{IN SCOPE}\ MicroBlaze, MMIO, BRAM, AES adapter, IRQ/polling, watchdog, snapshot, recovery, telemetry, and UART CLI.
+
+\vspace{0.8mm}\Badge{NVSlate}{OUT}\ Linux/GPU driver, DMA/DDR3 queue, multiple outstanding jobs, full DVFS, and physical board watts.
+\end{ReportPanel}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.505\linewidth}
+\SectionTitle{3. Interface Summary}
+\begin{ReportPanel}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{NVSlate}}p{29mm}Y@{}}
+Board / FPGA & Arty A7-100T / XC7A100T-1CSG324C \\
+Clock & 100 MHz external; 50 MHz internal SoC \\
+Control / payload & AXI4-Lite MMIO / 4 KiB dual-port AXI BRAM \\
+Host protocol & UART 115200; version / length / CRC32 protected \\
+Accelerator & AES-256-GCM; one outstanding job \\
+Input bound & IV/AAD/data each $\leq$ 128 bytes; tag $\leq$ 16 bytes \\
+\end{tabularx}
+\end{ReportPanel}
+\end{minipage}
+
+\SectionTitle{4. Implemented System Architecture}
+\begin{ReportPanel}[colback=white]
+\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[node distance=5mm]
+  \node[arch] (host) {Python Host\\CLI / Benchmark};
+  \node[arch,right=of host] (fw) {MicroBlaze\\Driver / ISR / Recovery};
+  \node[archwide,right=of fw] (soc) {\texttt{soc\_accel\_top}\\AXI4-Lite control subsystem};
+  \node[arch,right=of soc] (adapter) {\texttt{aes\_gcm\_adapter}\\+ BRAM engine};
+  \node[arch,right=of adapter] (core) {Preserved AES /\\GCTR / GHASH \texttt{top}};
+  \draw[flow] (host) -- node[above,font=\tiny]{CRC32 UART} (fw);
+  \draw[flow] (fw) -- node[above,font=\tiny]{MMIO + BRAM} (soc);
+  \draw[flow] (soc) -- node[above,font=\tiny]{job handshake} (adapter);
+  \draw[flow] (adapter) -- (core);
+  \node[service,below=4mm of fw] (bram) {4 KiB dual-port AXI BRAM\\payload window};
+  \node[service,below=4mm of soc] (svc) {job controller · IRQ · watchdog · fault injector\\crash snapshot · power manager · performance counters};
+  \draw[flow] (bram) -- (soc);
+  \draw[flow] (svc) -- (soc);
+\end{tikzpicture}}
+\end{ReportPanel}
+
+\SectionTitle{5. Key Design Decisions}
+\begin{ReportPanel}
+\footnotesize
+\begin{enumerate}
+  \item \textbf{Single source of truth:} the JSON register map generates RTL, C, Python, and Markdown definitions; generator tests pass 13/13.
+  \item \textbf{Crash-first recovery:} fatal errors capture job/status/error/cycles before reset; the snapshot is stable until software clear.
+  \item \textbf{Bounded waits:} IRQ mode retains a polling fallback so a suppressed interrupt cannot create an infinite wait.
+  \item \textbf{FPGA-appropriate power:} clock-enable activity control is used; voltage scaling and full DVFS are not claimed.
+\end{enumerate}
+\end{ReportPanel}
+
+\newpage
+\PageHeader{VERIFICATION EVIDENCE｜ENGINEERING BOUNDARIES}
+
+\begin{minipage}[t]{0.24\linewidth}\MetricCard{15,750/15,750}{CAVS PASS}{0 fail · physical board [S1]}\end{minipage}\hfill
+\begin{minipage}[t]{0.24\linewidth}\MetricCard{12.0442}{Mbit/s payload}{128-byte job · busy interval [S3,S4]}\end{minipage}\hfill
+\begin{minipage}[t]{0.24\linewidth}\MetricCard{+0.148 ns}{Post-route WNS}{TNS 0 · 50 MHz internal [S5]}\end{minipage}\hfill
+\begin{minipage}[t]{0.24\linewidth}\MetricCard{0.496 W}{Vectorless estimate}{Medium confidence · not board watts [S7]}\end{minipage}
+
+\SectionTitle{6. Verification Strategy \& Traceability}
+\begin{ReportPanel}[colback=white]
+\scriptsize
+\rowcolors{2}{NVLight}{white}
+\begin{tabularx}{\linewidth}{@{}p{10mm}p{30mm}Y p{47mm}p{12mm}@{}}
+\rowcolor{NVNavy}\color{white}\bfseries ID & \color{white}\bfseries Requirement & \color{white}\bfseries Verification & \color{white}\bfseries Evidence / result & \color{white}\bfseries Class \\
+VV-01 & AXI4-Lite correctness & Self-checking SV + board MMIO & AW/W skew, backpressure, WSTRB, SLVERR, stable response: PASS & SIM/BRD \\
+VV-02 & AES-GCM encrypt/decrypt & M2 simulation + jobs 701/702 + CAVS & Exact output; 15,750/15,750 PASS [S1] & SIM/BRD \\
+VV-03 & Authentication rejection & Modified-tag + negative CAVS & 3,919/3,919 rejected and recovered [S1] & BRD \\
+VV-04 & Watchdog + recovery & Job 801 $\rightarrow$ snapshot $\rightarrow$ 802 & Error 5 / 1,000,000 cycles; next job succeeds [S8] & BRD \\
+VV-05 & IRQ / telemetry & 20 interrupt + 20 polling jobs & 40/40; IRQ-to-ack 168 cycles / 3.360 us [S3,S4] & BRD \\
+VV-06 & Implementation closure & Fresh Vivado post-route & 50 MHz timing met; 47,001/47,001 routed [S5,S9] & IMPL \\
+\end{tabularx}
+\end{ReportPanel}
+
+\SectionTitle{7. End-to-End Fault-Recovery Sequence}
+\begin{ReportPanel}[colback=white]
+\centering
+\begin{tikzpicture}[node distance=3.2mm]
+  \node[recoverbad] (a) {Timeout job\\ID 801};
+  \node[recoverbad,right=of a] (b) {Watchdog\\fires};
+  \node[recoverbad,right=of b] (c) {Snapshot\\error 5 / 1,000,000 cycles};
+  \node[recover,right=of c] (d) {Block jobs +\\local soft reset};
+  \node[recover,right=of d] (e) {Firmware re-init;\\snapshot retained};
+  \node[recovergood,right=of e] (f) {Job 802\\exact AES result};
+  \draw[flow] (a)--(b); \draw[flow] (b)--(c); \draw[flow] (c)--(d);
+  \draw[flow] (d)--(e); \draw[flow] (e)--(f);
+\end{tikzpicture}
+\end{ReportPanel}
+
+\SectionTitle{8. Quantitative Results}
+\begin{ReportPanel}[colback=white]
+\scriptsize
+\rowcolors{2}{NVLight}{white}
+\begin{tabularx}{\linewidth}{@{}p{42mm}p{50mm}Y p{16mm}@{}}
+\rowcolor{NVNavy}\color{white}\bfseries Metric & \color{white}\bfseries Result & \color{white}\bfseries Interpretation & \color{white}\bfseries Source \\
+Physical-board CAVS corpus & 15,750 PASS / 0 FAIL & AES-128/192/256 encrypt, decrypt, and negative cases & S1 \\
+Expected authentication failures & 3,919/3,919 recovered & Rejection behavior, not false test failures & S1 \\
+Python regression & Host 31/31; tools 13/13 & This documentation turn reran both suites & S2 \\
+128-byte successful job & 4,251 cycles / 85.020 us & Hardware busy interval at 50 MHz & S3,S4 \\
+Payload throughput & 12.0442249 Mbit/s & Plaintext payload / busy interval; not peak throughput & S3,S4 \\
+Completion IRQ-to-ack & 168 cycles / 3.360 us & Includes AXI INTC, MicroBlaze, firmware, MMIO ack & S3 \\
+Post-route timing & WNS +0.148 ns; TNS 0; WHS +0.007 ns; THS 0 & Timing met for the implemented design & S5 \\
+Post-route resources & 26,919 LUT; 26,102 registers; 70.5 BRAM; 3 DSP & Implementation utilization, not synthesis figures & S6 \\
+Power & 0.496 W = 0.393 dynamic + 0.103 static & Routed vectorless estimate; Medium confidence & S7 \\
+\end{tabularx}
+\end{ReportPanel}
+
+\begin{minipage}[t]{0.54\linewidth}
+\SectionTitle{9. Evidence Sources}
+\begin{ReportPanel}
+\tiny
+\EvidenceSource{S1}{results/board/2026-07-27_nist_corpus_summary.json}\par
+\EvidenceSource{S2}{results/evidence_matrix.md}\par
+\EvidenceSource{S3}{results/board/2026-07-28_irq_latency_performance_interrupt_128B.json}\par
+\EvidenceSource{S4}{results/board/2026-07-28_irq_latency_performance_polling_128B.json}\par
+\EvidenceSource{S5}{results/vivado/post_impl_timing_summary.rpt}\par
+\EvidenceSource{S6}{results/vivado/post_impl_utilization.rpt}\par
+\EvidenceSource{S7}{results/vivado/post_impl_power.rpt}\par
+\EvidenceSource{S8}{results/board/2026-07-28_irq_latency_acceptance.json}\par
+\EvidenceSource{S9}{results/vivado/post_impl_route_status.rpt}
+\end{ReportPanel}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}
+\SectionTitle{10. Measurement Boundary \& Limitations}
+\begin{ReportPanel}
+\tiny
+\textbf{Boundary:} 12.0442249 Mbit/s excludes UART, protocol, and tag bytes; 168 cycles is not ISR first-instruction latency; 0.496 W is not physical board power.
+
+\vspace{0.6mm}\textbf{Not verified / unsupported:} formal RDC, numerical MTBF, external UART electrical margin, Vitis BSP build, physical board watts, and AES primitive-only latency.
+
+\vspace{0.6mm}\textbf{Architecture limit:} one outstanding job; no DMA, DDR3 queue, Linux/GPU driver; power states do not constitute full DVFS.
+\end{ReportPanel}
+\end{minipage}
+
+\begin{EvidencePanel}
+\scriptsize
+\textbf{Engineering conclusion:} Traceable evidence demonstrates AES-GCM correctness, authentication rejection, watchdog timeout, persistent crash capture, controlled recovery, post-fault job continuity, IRQ telemetry, and 50 MHz implementation closure. Production-level validation not performed remains explicitly bounded.
+\end{EvidencePanel}
+
+\end{document}

@@ -18,3 +18,5 @@ jobs:
           python-version: "3.13"
       - name: Verify portfolio files and links
         run: python tools/check_site.py
+      - name: Verify JavaScript syntax
+        run: node --check portfolio.js

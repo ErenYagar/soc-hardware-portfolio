@@ -31,6 +31,7 @@ claims separate. In particular:
 
 ```text
 python tools/check_site.py
+node --check portfolio.js
 ```
 
 The site is static and deploys from the repository root with GitHub Pages.
@@ -39,6 +40,7 @@ The site is static and deploys from the repository root with GitHub Pages.
 
 - https://github.com/ErenYagar/fault-tolerant-fpga-soc-accelerator
 - https://github.com/ErenYagar/nvidia-lde-orcad-portfolio
+- https://github.com/ErenYagar/AES_GCM_FPGA
 
 ## License
 
